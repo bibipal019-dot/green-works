@@ -10,3 +10,340 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { 
+  TreePine, 
+  Scissors, 
+  MapPin, 
+  Phone, 
+  Mail, 
+  CheckCircle2, 
+  Menu, 
+  X, 
+  ArrowRight,
+  Sun,
+  Droplets,
+  Calendar
+} from 'lucide-react';
+
+export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const services = [
+    {
+      title: 'Fűnyírás',
+      desc: 'Profi eszközökkel, heti vagy kétheti rendszerességgel.',
+      icon: <Scissors className="w-6 h-6" />,
+      image: 'https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&q=80&w=800'
+    },
+    {
+      title: 'Sövényvágás',
+      desc: 'Precíz vonalvezetés, elszállítással és takarítással együtt.',
+      icon: <TreePine className="w-6 h-6" />,
+      image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=800'
+    },
+    {
+      title: 'Gyepszellőztetés',
+      desc: 'Tavaszi és őszi megújulás a tökéletes talajért.',
+      icon: <Droplets className="w-6 h-6" />,
+      image: 'https://images.unsplash.com/photo-1621944190310-e3cca1564bd7?auto=format&fit=crop&q=80&w=800'
+    },
+    {
+      title: 'Kertgondozás',
+      desc: 'Rendszeres karbantartás és tápanyag-utánpótlás.',
+      icon: <Calendar className="w-6 h-6" />,
+      image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=800'
+    }
+  ];
+
+  const benefits = [
+    'Több éves szakmai tapasztalat',
+    'Modern, környezetbarát géppark',
+    'Gyors és precíz munkavégzés',
+    'Egyedi árajánlatok rejtett költségek nélkül',
+    'Garancia az elvégzett munkára'
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-50 border-8 border-green-800 flex flex-col font-sans selection:bg-green-600 selection:text-white overflow-x-hidden">
+      {/* Navigation */}
+      <nav className="h-20 bg-white border-b border-slate-200 px-6 md:px-10 flex items-center justify-between shadow-sm z-50 sticky top-0 shrink-0">
+        <div className="flex items-center gap-2">
+          {/* Logo image - Ensure logo.png is present in the public folder */}
+          <img src="/logo.png" alt="GRENWORKS Logo" className="h-12 w-auto object-contain" onError={(e) => (e.currentTarget.style.display = 'none')} />
+          <span className="text-2xl font-black tracking-tight text-green-900 uppercase font-display">GRENWORKS</span>
+        </div>
+
+        {/* Desktop Menu */}
+        <div className="hidden md:flex items-center gap-8 font-medium text-slate-600 uppercase text-xs tracking-widest">
+          {['Főoldal', 'Szolgáltatások', 'Galéria', 'Rólunk', 'Kapcsolat'].map((item) => (
+            <a 
+              key={item} 
+              href={`#${item.toLowerCase()}`}
+              className="hover:text-green-700 transition-colors duration-200"
+            >
+              {item}
+            </a>
+          ))}
+          <button className="bg-green-700 text-white px-6 py-2.5 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-green-800 transition-all active:scale-95">
+            Ajánlatkérés
+          </button>
+        </div>
+
+        {/* Mobile Toggle */}
+        <button 
+          className="md:hidden p-2 text-green-700" 
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          {isMenuOpen ? <X /> : <Menu />}
+        </button>
+
+        {/* Mobile Menu Overlay */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="absolute top-20 left-0 w-full bg-white border-b border-slate-200 shadow-xl md:hidden flex flex-col p-8 gap-6 z-50 text-center"
+            >
+              {['Főoldal', 'Szolgáltatások', 'Galéria', 'Rólunk', 'Kapcsolat'].map((item) => (
+                <a 
+                  key={item} 
+                  href={`#${item.toLowerCase()}`}
+                  className="text-sm font-bold uppercase tracking-widest text-slate-600"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item}
+                </a>
+              ))}
+              <button className="bg-green-700 text-white w-full py-4 rounded-full font-bold uppercase tracking-widest text-sm">
+                Ajánlatkérés
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative flex-1 flex flex-col lg:flex-row overflow-hidden bg-white border-b border-slate-100">
+        <div className="w-full lg:w-1/2 p-10 md:p-20 flex flex-col justify-center bg-white z-10">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="inline-block px-4 py-1.5 bg-green-100 text-green-700 text-xs font-bold rounded-full mb-8 uppercase tracking-widest">
+              Prémium kertgondozás
+            </div>
+            <h1 className="text-4xl md:text-7xl font-black text-slate-900 leading-tight mb-8 italic font-display">
+              Változtassa <span className="text-green-600">Oázissá</span> Kertjét!
+            </h1>
+            <p className="text-lg md:text-xl text-slate-500 mb-10 max-w-md leading-relaxed">
+              Professzionális fűnyírás és teljes körű kertkezelés Budapesten és környékén. 
+              Precíz munka, megbízható szakemberekkel.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center gap-8">
+              <button className="w-full sm:w-auto bg-green-800 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-slate-900 transition-all shadow-xl shadow-green-800/20 flex items-center justify-center gap-3 group">
+                Ingyenes Felmérés <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+              
+              <div className="flex items-center gap-4">
+                <div className="flex -space-x-3">
+                  {[1, 2, 3].map(i => (
+                    <div key={i} className="w-12 h-12 rounded-full border-4 border-white bg-slate-200 overflow-hidden shadow-sm">
+                      <img src={`https://i.pravatar.cc/100?u=${i}`} alt="Avatar" className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <div className="font-black text-slate-900 text-lg">500+ Ügyfél</div>
+                  <div className="text-slate-400 text-sm font-medium">Elégedett kerttulajdonos</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="w-full lg:w-1/2 relative bg-green-200 min-h-[400px]">
+          <div 
+            className="absolute inset-0 bg-cover bg-center grayscale mix-blend-multiply opacity-20" 
+            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1558905619-17153ad27a5c?auto=format&fit=crop&q=80&w=1200')" }}
+          />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-64 h-64 md:w-96 md:h-96 border-2 border-green-400/50 rounded-full flex items-center justify-center animate-pulse">
+              <div className="w-48 h-48 md:w-72 md:h-72 bg-green-600/20 rounded-full border-4 border-green-600 flex items-center justify-center overflow-hidden">
+                <div className="w-full h-full bg-gradient-to-br from-green-500 to-green-800 opacity-80" />
+              </div>
+            </div>
+          </div>
+          
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="absolute bottom-8 left-8 right-8 md:right-12 bg-white p-8 rounded-3xl shadow-2xl max-w-sm border border-slate-100"
+          >
+            <div className="text-green-600 mb-4 flex gap-1">
+              {[1, 2, 3, 4, 5].map(i => <Sun key={i} className="w-5 h-5 fill-current" />)}
+            </div>
+            <p className="italic text-slate-700 font-bold text-lg leading-snug">
+              "A pázsitunk sosem volt még ilyen zöld és egészséges. Köszönjük a gyors munkát!"
+            </p>
+            <p className="text-xs text-slate-400 mt-4 font-black uppercase tracking-widest flex items-center gap-2">
+              <span className="w-8 h-[2px] bg-slate-200" /> Kovács Gábor, Budahát
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Feature Bar */}
+      <section className="bg-slate-900 border-t border-slate-800 grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+        {services.slice(0, 3).map((s, i) => (
+          <div key={i} className="flex items-center gap-6 p-10 hover:bg-slate-800 transition-colors group cursor-default">
+            <div className="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-slate-900 shrink-0 group-hover:scale-110 transition-transform">
+              {s.icon}
+            </div>
+            <div>
+              <h3 className="text-white font-black mb-1 uppercase tracking-tighter text-xl">{s.title}</h3>
+              <p className="text-slate-400 text-sm">{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Stats / Proof Section */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
+            {[
+              { val: '12+', label: 'ÉV TAPASZTALAT' },
+              { val: '1.5k', label: 'LEKASZÁLT HEKTÁR' },
+              { val: '24/7', label: 'ELÉRHETŐSÉG' },
+              { val: '100%', label: 'GARANCIA' }
+            ].map((stat, i) => (
+              <div key={i} className="text-center lg:text-left border-l-2 border-green-200 pl-8">
+                <div className="text-5xl font-black text-slate-900 mb-2 italic">{stat.val}</div>
+                <div className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="galéria" className="py-24 bg-white border-y border-slate-100">
+        <div className="max-w-7xl mx-auto px-10">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <div className="max-w-2xl">
+              <div className="text-green-600 font-black text-sm uppercase tracking-widest mb-4">Galéria</div>
+              <h2 className="text-5xl md:text-6xl font-black text-slate-900 italic font-display">Munkáink a gyakorlatban</h2>
+            </div>
+            <button className="bg-slate-900 text-white px-8 py-4 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-green-700 transition-all">
+              Referencia képek
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&q=80&w=800',
+              'https://images.unsplash.com/photo-1557429287-b2e26467fc2b?auto=format&fit=crop&q=80&w=800',
+              'https://images.unsplash.com/photo-1591161546510-dc089d700388?auto=format&fit=crop&q=80&w=800'
+            ].map((img, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ y: -10 }}
+                className="group relative overflow-hidden rounded-[2rem] aspect-[4/5] shadow-lg"
+              >
+                <img 
+                  src={img} 
+                  alt="Garden" 
+                  className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-10 flex flex-col justify-end">
+                  <p className="text-white font-black text-2xl uppercase italic">Kertfelújítás</p>
+                  <p className="text-green-400 uppercase text-xs font-bold tracking-widest mt-2">Budapest, XII. kerület</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="rólunk" className="py-24 bg-slate-900 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-green-800/10 skew-x-12 translate-x-32" />
+        <div className="max-w-7xl mx-auto px-10 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-20 items-center">
+            <div>
+              <span className="text-green-500 font-black tracking-widest uppercase text-sm">A mi történetünk</span>
+              <h2 className="text-5xl md:text-6xl font-black text-white italic mt-6 mb-10 leading-tight">Mert a kert <span className="text-green-600 underline underline-offset-8">élmény.</span></h2>
+              <div className="space-y-6">
+                {benefits.map((b, i) => (
+                  <div key={i} className="flex items-center gap-6 group">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-green-500 group-hover:bg-green-600 group-hover:text-white transition-all">
+                      <CheckCircle2 className="w-5 h-5" />
+                    </div>
+                    <span className="text-slate-300 font-bold text-lg">{b}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-[4/3] rounded-[3rem] overflow-hidden shadow-2xl relative z-10 border-8 border-slate-800 bg-slate-800 flex items-center justify-center">
+                <span className="text-8xl md:text-9xl font-black text-white italic tracking-tighter">I.M.A.P</span>
+              </div>
+              <div className="absolute -top-10 -right-10 w-40 h-40 bg-green-700/20 blur-3xl rounded-full" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="kapcsolat" className="py-24 bg-white border-b-8 border-green-800">
+        <div className="max-w-7xl mx-auto px-10">
+          <div className="bg-slate-50 rounded-[3rem] shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-slate-200">
+            <div className="w-full p-10 md:p-20 lg:p-32">
+              <h2 className="text-4xl font-black text-slate-900 uppercase italic mb-4">Lépjen velünk kapcsolatba</h2>
+              <p className="text-slate-500 font-bold mb-10">Kérjen díjmentes felmérést és árajánlatot még ma!</p>
+              
+              <form className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <input placeholder="Teljes név" className="w-full bg-white border-2 border-slate-200 rounded-2xl px-6 py-4 focus:border-green-600 outline-none transition-all font-bold" />
+                  <input placeholder="Telefonszám" className="w-full bg-white border-2 border-slate-200 rounded-2xl px-6 py-4 focus:border-green-600 outline-none transition-all font-bold" />
+                </div>
+                <input placeholder="Email cím" className="w-full bg-white border-2 border-slate-200 rounded-2xl px-6 py-4 focus:border-green-600 outline-none transition-all font-bold" />
+                <textarea rows={4} placeholder="Miben segíthetünk? (Például: Fűnyírás, Sövénynyírás)" className="w-full bg-white border-2 border-slate-200 rounded-2xl px-6 py-4 focus:border-green-600 outline-none transition-all font-bold" />
+                <button className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-widest text-lg hover:bg-green-700 transition-all shadow-xl active:scale-[0.98]">
+                  Küldés
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white py-16">
+        <div className="max-w-7xl mx-auto px-10">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-12">
+            <div className="flex items-center gap-3">
+              <img src="/logo.png" alt="GRENWORKS Logo" className="h-10 w-auto brightness-0 invert" onError={(e) => (e.currentTarget.style.display = 'none')} />
+              <span className="text-3xl font-black italic tracking-tighter uppercase font-display">GRENWORKS</span>
+            </div>
+            
+            <div className="text-slate-500 font-bold uppercase tracking-widest text-xs">
+              &copy; {new Date().getFullYear()} GrenWorks. Minden jog fenntartva.
+            </div>
+
+            <div className="flex gap-10 font-black uppercase italic tracking-widest text-xs">
+              <a href="#" className="hover:text-green-500 transition-colors">Facebook</a>
+              <a href="#" className="hover:text-green-500 transition-colors">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
